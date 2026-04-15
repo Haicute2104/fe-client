@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { Montserrat, Playfair_Display, Geist } from "next/font/google";
+import { Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Layout/Header/header";
 import Footer from "@/components/Layout/Footer/footer";
-import { cn } from "@/lib/utils";
-
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
+import AOSProvider from "@/components/Provider/AOSProvider";
 const montserrat = Montserrat({
   subsets: ["latin", "vietnamese"],
   variable: "--font-montserrat",
@@ -32,12 +29,14 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={cn("h-full", "antialiased", montserrat.variable, playfairDisplay.variable, "font-sans", geist.variable)}
+      className={`${montserrat.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col font-sans overflow-x-hidden">
+        <AOSProvider>
         <Header />
-        {children}
-        <Footer />
+          {children}
+          <Footer />
+        </AOSProvider>
       </body>
     </html>
   );

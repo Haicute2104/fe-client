@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-function Title({ title }) {
+function Title({ title }: { title: string }) {
   return (
     <div className="flex items-center justify-center gap-3 font-serif">
       

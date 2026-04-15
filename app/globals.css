@@ -47,6 +47,10 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+html, body {
+  overflow-x: hidden !important;
+  max-width: 100%;
+}
 :root {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
@@ -121,9 +125,9 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground overflow-x-hidden;
     }
   html {
-    @apply font-sans;
+    @apply font-sans overflow-x-hidden;
     }
 }
